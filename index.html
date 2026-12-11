@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food prices in ten countries, 2021 to 2026 | Greenpeace</title>
+<meta name="description" content="How much less food the same budget buys across ten countries, and which prices rose most, 2021 to 2026.">
+<meta property="og:title" content="Food prices in ten countries, 2021 to 2026">
+<meta property="og:description" content="How much less food the same budget buys, and which prices rose most.">
+<link rel="preload" href="assets/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{--color-fg:#1c1c1c;--color-fg-muted:#45494c;--color-bg:#ffffff;--color-panel:#f6f4ef;--color-border-line:#dad8d1;--color-ok:#2f7d1a;--color-warn:#b7860b;--color-bad:#c0392b;
+--font-sans:"GP Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--cds-font-size-caption:14px;--cds-font-size-body:16px;--cds-font-size-heading:20px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:18px;--cds-gap-xl:40px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-pad-xl:28px;--cds-radius:10px;
+--cds-chart-muted:#c7cec3;--cds-chart-grid:#edf0ea;--cds-chart-axis:#d3d9cf;--cds-chart-reference:#97a097;--cds-text-secondary:#5a635a;--cds-surface-popover:#ffffff;--cds-border:#e2e7df;--cds-shadow-popover:0 8px 28px rgba(12,42,23,.14)}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-font-smoothing:antialiased}
+#dash-root{max-width:1120px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 48px}
+.gp-embed #dash-root{max-width:none;padding:0 0 8px}.gp-embed .gp-foot{margin-top:24px}
+.gp-foot{font-size:12px;color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);padding-top:16px;margin-top:8px;line-height:1.6}
+</style>
+<style>
+@font-face{font-family:"GP Sans";src:url(assets/source-sans-3-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"GP Sans";src:url(assets/source-sans-3-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"GP Sans";src:url(assets/source-sans-3-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GP Display";src:local("Greenpeace Sans"),local("GreenpeaceSans"),local("Zodiac Sans"),url(assets/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+.gp{--gp-green:#66cc00;--gp-green-dark:#198700;--gp-deep:#1f4912;--gp-yellow:#ffe100;--color-fg:#1c1c1c;--color-fg-muted:#45494c;--color-bg:#ffffff;--color-panel:#f6f4ef;--color-border-line:#dad8d1;--color-ok:#198700;--color-bad:#d43b57;--cds-text-secondary:#45494c;--cds-chart-grid:#eceae4;--cds-chart-axis:#d1d2d3;--cds-chart-reference:#a3a5a7;--cds-chart-muted:#d1d2d3;--cds-surface-popover:#ffffff;--cds-border:#dad8d1;font-family:"GP Sans",var(--font-sans);color:var(--color-fg);background:#fff;border-radius:var(--cds-radius);padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.gp button,.gp svg text{font-family:"GP Sans",var(--font-sans)}
+.gp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.gp-sec h2,.gp-h1{color:var(--color-fg);font-family:"GP Display",var(--font-sans);font-weight:700;letter-spacing:0;line-height:1.2;font-size:clamp(28px,3.2vw,40px);margin:0 0 var(--cds-gap-sm)}
+.gp-sec .gp-intro{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);max-width:70ch;line-height:1.5}
+.gp-chart{position:relative;min-height:320px}
+.gp-chart.short{min-height:120px}
+.gp-tip{position:absolute;pointer-events:none;z-index:5;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.4;max-width:240px;opacity:0;transition:opacity .12s}
+.gp-tip strong{display:block;font-size:var(--cds-font-size-body);margin-bottom:2px}
+.gp-tip .m{color:var(--cds-text-secondary)}
+.gp-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-md)}
+.gp-chip{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.gp-chip:hover{border-color:var(--gp-green)}
+.gp-chip[aria-pressed="true"]{background:var(--gp-green);border-color:var(--gp-green);color:var(--gp-deep);font-weight:700}
+.gp-sentence{font-size:clamp(16px,2vw,19px);line-height:1.5;margin:0 0 var(--cds-gap-md);max-width:62ch}
+.gp-sentence b{font-variant-numeric:tabular-nums}
+.gp-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+.gp-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--cds-gap-xl);align-items:start}
+@media (max-width:760px){.gp-two{grid-template-columns:1fr}}
+.gp-rank-row,.gp-bar-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr 64px;align-items:center;gap:10px;padding:5px 0;font-size:var(--cds-font-size-caption)}
+.gp-bar-row{grid-template-columns:minmax(100px,170px) 1fr 70px;cursor:default}
+.gp-rank-row{cursor:pointer}
+.gp-rank-row:hover .gp-track,.gp-bar-row:hover .gp-track{background:#dad8d1}
+.gp-track{position:relative;height:14px;border-radius:4px;background:#eceae4}
+.gp-fill{position:absolute;top:0;bottom:0;border-radius:4px;width:0}
+.gp-zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--cds-chart-reference)}
+.gp-num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.gp-rank-row.sel .gp-name{font-weight:700}
+.gp-fest{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--cds-gap-md)}
+.gp-fc{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:8px}
+.gp-fc .ct{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.08em}
+.gp-fc h3{margin:0;font-family:"GP Display",var(--font-sans);font-weight:700;font-size:22px;line-height:28px}
+.gp-fc p{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gp-badge{align-self:flex-start;font-weight:700;font-variant-numeric:tabular-nums;border-radius:999px;padding:2px 10px;font-size:var(--cds-font-size-caption)}
+.gp-fb{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.gp-fb .gp-track{height:10px}
+.gp-fb .v{font-variant-numeric:tabular-nums}
+.gp-axis text{fill:var(--cds-text-secondary);font-size:11px}
+.gp-axis line,.gp-axis path{stroke:var(--cds-chart-axis)}
+.gp-msg{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-md) 0}
+.gp-details summary{cursor:pointer;font-weight:600}
+.gp-details ul{line-height:1.55;padding-left:1.2em;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gp-top{display:flex;align-items:center;gap:var(--cds-gap-lg);flex-wrap:wrap;padding-bottom:var(--cds-pad-md);border-bottom:3px solid var(--gp-green)}
+.gp-h1{margin:0;font-size:clamp(28px,3.2vw,40px)}
+.gp-bk-row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) minmax(120px,auto) 56px;gap:12px;align-items:center;font-size:var(--cds-font-size-caption);padding:4px 0}
+.gp-bk-row.total{font-weight:600;font-size:var(--cds-font-size-body);padding:8px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--color-border-line)}
+.gp-bk-track{position:relative;height:18px}
+.gp-bk-row.total .gp-bk-track{height:26px}
+.gp-bk-lost{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-bad) 22%,transparent) 0 4px,transparent 4px 8px);border:1px solid color-mix(in srgb,var(--color-bad) 35%,transparent)}
+.gp-bk-fill{position:absolute;top:0;bottom:0;left:0;border-radius:4px;width:0;background:var(--gp-green)}
+.gp-bk-q{font-variant-numeric:tabular-nums;color:var(--color-fg-muted);white-space:nowrap}
+.gp-bk-key{display:flex;gap:var(--cds-gap-lg);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.gp-bk-key i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
+@media (max-width:560px){.gp-bk-row{grid-template-columns:minmax(90px,120px) minmax(0,1fr) 52px}.gp-bk-q{display:none}}
+.gp-line path.l{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
+.gp-line.dim path.l,.gp-line.dim circle{opacity:.15}.gp-line.dim text.lab{opacity:.25}
+.gp-line path.l.on,.gp-line circle.on,.gp-line text.lab.on{opacity:1}
+.gp-line path.l.on{stroke-width:3.5}
+.gp-sticky{position:sticky;top:0;z-index:20;background:var(--color-bg);padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:6px;margin-top:calc(-1 * var(--cds-gap-md))}
+.gp-nav,.gp-countries{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gp-nav::-webkit-scrollbar,.gp-countries::-webkit-scrollbar{display:none}
+.gp-nav button{font:inherit;font-size:var(--cds-font-size-caption);background:none;border:0;border-bottom:2px solid transparent;color:var(--color-fg-muted);padding:4px 8px;cursor:pointer;white-space:nowrap}
+.gp-nav button:hover{color:var(--color-fg)}
+.gp-nav button[aria-current="true"]{color:var(--color-fg);border-bottom-color:var(--gp-green);font-weight:600}
+.gp-countries .gp-chip{white-space:nowrap;flex:none}
+.gp-countries-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);align-self:center;white-space:nowrap;margin-right:4px}
+.gp-sec,.gp-anchor,.gp-details{scroll-margin-top:120px}
+.gp-key{display:flex;flex-direction:column;gap:8px;margin-top:var(--cds-gap-md)}
+.gp-key.float{position:absolute;top:0;right:0;margin:0;background:var(--color-bg)}
+.gp-key-t{font-family:"GP Display",var(--font-sans);font-weight:700;font-size:20px;line-height:24px;color:var(--color-fg);max-width:16ch}
+.gp-key-l{display:flex;flex-direction:column}
+.gp-key.float .gp-key-l{flex-direction:column}
+.gp-key:not(.float) .gp-key-l{flex-direction:row;flex-wrap:wrap;gap:0 14px}
+.gp-key-i{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--color-fg)}
+.gp-key-i i{display:block;width:6px;height:22px}
+.gp-key:not(.float) .gp-key-i i{width:14px;height:10px;border-radius:2px}
+.gp :focus-visible{outline:3px solid var(--gp-deep);outline-offset:2px}
+.gp g.col:focus{outline:none}.gp g.col:focus-visible rect{stroke:var(--gp-deep);stroke-width:4px}
+.gp-embed .gp{padding:0;border-radius:0}.gp-embed .gp-top{display:none}.gp-embed .gp-sticky{position:static;margin-top:0}
+@media print{.gp-controls,.gp-sticky{display:none}}
+</style>
+<script src="assets/d3.min.js"></script>
+</head>
+<body>
+<div id="dash-root">
+
+
+<div class="gp">
+  <header class="gp-top" id="top">
+    <h1 class="gp-h1">Food prices in ten countries, 2021 to 2026</h1>
+  </header>
+
+  <div class="gp-sticky" id="nav">
+    <nav class="gp-nav" aria-label="Jump to a chart">
+      <button data-goto="map">Where it hurts most</button>
+      <button data-goto="basket">What the budget buys</button>
+      <button data-goto="prices">Price lines</button>
+      <button data-goto="ranking-head">Price ranking</button>
+      <button data-goto="swarm-sec">All 86 foods</button>
+      <button data-goto="festive">Festive dishes</button>
+      <button data-goto="method">Method</button>
+    </nav>
+    <div class="gp-countries" role="group" aria-label="Choose a country">
+      <span class="gp-countries-label">Country</span>
+      <button class="gp-chip" data-country="South Africa" aria-pressed="true">South Africa</button>
+      <button class="gp-chip" data-country="Kenya" aria-pressed="false">Kenya</button>
+      <button class="gp-chip" data-country="Senegal" aria-pressed="false">Senegal</button>
+      <button class="gp-chip" data-country="Türkiye" aria-pressed="false">Türkiye</button>
+      <button class="gp-chip" data-country="UK" aria-pressed="false">UK</button>
+      <button class="gp-chip" data-country="Indonesia" aria-pressed="false">Indonesia</button>
+      <button class="gp-chip" data-country="Brazil" aria-pressed="false">Brazil</button>
+      <button class="gp-chip" data-country="Spain" aria-pressed="false">Spain</button>
+      <button class="gp-chip" data-country="Netherlands" aria-pressed="false">Netherlands</button>
+      <button class="gp-chip" data-country="Switzerland" aria-pressed="false">Switzerland</button>
+    </div>
+  </div>
+
+  <section class="gp-sec" id="map">
+    <h2>Where the squeeze is hardest</h2>
+    <p class="gp-intro">Each column is one country, ranked from the biggest fall to the smallest. The taller and redder it is, the less food the same budget of 100 EUR equivalent buys in 2026 compared with the baseline year. Point at a column for the detail, or tap it to explore that country below.</p>
+    <div class="gp-chart" data-draw="hexmap" data-source="totals" id="hexmap" style="min-height:360px"></div>
+  </section>
+
+  <section class="gp-sec" id="basket">
+    <h2>What the budget buys in <span data-draw="cval" data-v-src="totals" data-v-field="country">—</span></h2>
+    <p class="gp-sentence">In <b data-draw="cval" data-v-src="totals" data-v-field="base_year">—</b>, <b data-draw="cval" data-v-src="totals" data-v-field="budget">—</b> bought <b data-draw="cval" data-v-src="totals" data-v-field="kg_base" data-v-fmt="num">—</b> kg of everyday food. In 2026 it buys <b data-draw="cval" data-v-src="totals" data-v-field="kg_2026" data-v-fmt="num">—</b> kg: <b data-draw="cval" data-v-src="kglost" data-v-field="kg_lost" data-v-fmt="num">—</b> kg less.</p>
+    <div class="gp-controls" role="group" aria-label="Choose a year">
+      <button class="gp-chip" data-year="base" aria-pressed="false">Baseline</button>
+      <button class="gp-chip" data-year="2025" aria-pressed="false">2025</button>
+      <button class="gp-chip" data-year="2026" aria-pressed="true">2026</button>
+    </div>
+    <div class="gp-chart short" data-draw="basketbars" data-source="basket totals basketchg" id="basketbars"></div>
+    <div class="gp-bk-key">
+      <span><i style="background:var(--gp-green)"></i>What the budget buys in the selected year</span>
+      <span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-bad) 40%,transparent) 0 3px,transparent 3px 6px);border:1px solid color-mix(in srgb,var(--color-bad) 45%,transparent)"></i>Food it bought at the baseline but no longer covers</span>
+    </div>
+    <p class="gp-note"><span data-draw="cval" data-v-src="totals" data-v-field="note">—</span></p>
+  </section>
+
+  <section class="gp-sec" id="prices">
+    <h2>How prices moved in <span data-draw="cval" data-v-src="totals" data-v-field="country">—</span></h2>
+    <p class="gp-intro">Each line is one food's price over time, in local currency, set to 100 at the baseline. A line ending at 150 means that food costs 50% more than it did. Point at a line to pick it out.</p>
+    <div class="gp-chart" data-draw="priceline" data-source="priceindex prices" id="priceline" style="min-height:460px"></div>
+    <p class="gp-intro gp-anchor" id="ranking-head" style="margin-top:var(--cds-gap-lg)">The same foods ranked by price change. Red means dearer, green means cheaper.</p>
+    <div class="gp-controls" role="group" aria-label="Choose a period">
+      <button class="gp-chip" data-mode="5y" aria-pressed="true">Baseline to 2026</button>
+      <button class="gp-chip" data-mode="1y" aria-pressed="false">2025 to 2026</button>
+    </div>
+    <div class="gp-chart short" data-draw="pricebars" data-source="prices" id="pricebars"></div>
+  </section>
+
+  <section class="gp-sec" id="swarm-sec">
+    <h2>All 86 foods, side by side</h2>
+    <p class="gp-intro">Every food in the study, placed by how much its price changed from the baseline to 2026. The scale stretches near zero so modest rises stay readable next to Türkiye's tenfold jumps. Tap a dot to open that country in the sections above.</p>
+    <div class="gp-chart" data-draw="swarm" data-source="prices totals" id="swarm"></div>
+  </section>
+
+  <section class="gp-sec" id="festive">
+    <h2>The cost of celebrating</h2>
+    <p class="gp-intro">Traditional and festive dishes, priced from their main ingredients. Some cover only the ingredients with comparable data, so read them as indicative. Where only the percentage change is published, the card shows that alone.</p>
+    <div class="gp-fest" data-draw="festive" data-source="festive"></div>
+  </section>
+
+  <details class="gp-details gp-card" id="method">
+    <summary>How the figures were worked out, and what to keep in mind</summary>
+    <ul>
+      <li>Prices are nominal retail prices in each country's own currency, compared at the same point in each year (for example July in Spain and Brazil, September in South Africa and Türkiye, October in Indonesia).</li>
+      <li>Each country uses a different set of everyday foods that reflects its own diet, so the baskets are not identical across countries.</li>
+      <li>The basket keeps the money spent on each food fixed at the baseline (usually the local equivalent of €100) and asks how much that money buys in 2025 and 2026. Totals count foods sold by weight only.</li>
+      <li>Türkiye's basket uses €100 and adjusts for the lira's steep depreciation. The UK uses a fixed £100 budget. Other countries use a fixed local amount worth about €100 at the baseline.</li>
+      <li>For the UK and Türkiye, the final report publishes headline figures and selected foods only. Gaps are marked as not yet published.</li>
+      <li>South Africa's maize meal compares 2022 with 2026, as 2021 prices were not available.</li>
+      <li>The Netherlands compares from late 2022, not 2021. Senegal covers Dakar only.</li>
+      <li>Price rises are not adjusted for wages or general inflation, so they show pressure on a fixed budget rather than changes in living standards.</li>
+      <li>Source: Greenpeace International, Food Price Inflation Report (embargoed to 15 December 2026), drawing on national statistics and market data including MAPA (Spain), DIEESE (Brazil), Bank Indonesia PIHPS, TZOB (Türkiye) and others.</li>
+    </ul>
+  </details>
+  <footer class="gp-foot">Data: Greenpeace International, Food Price Inflation Report (December 2026), drawing on national statistics and market data. Prices are nominal and in local currency.</footer>
+</div>
+</div>
+<script>
+window.__GP_DATA__ = {"prices": [{"id": "ES-0", "country": "Spain", "food": "Bread", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 2.4, "price_2025": 2.7, "price_2026": 2.8, "chg_5y": 19, "chg_1y": 7}, {"id": "ES-1", "country": "Spain", "food": "Chicken fillets", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 6.5, "price_2025": 7.8, "price_2026": 7.8, "chg_5y": 20, "chg_1y": -1}, {"id": "ES-2", "country": "Spain", "food": "Fresh potatoes", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 0.9, "price_2025": 1.3, "price_2026": 1.2, "chg_5y": 34, "chg_1y": -6}, {"id": "ES-3", "country": "Spain", "food": "Tomatoes", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 1.8, "price_2025": 2.3, "price_2026": 2.4, "chg_5y": 37, "chg_1y": 6}, {"id": "ES-4", "country": "Spain", "food": "Oranges", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 1.3, "price_2025": 1.6, "price_2026": 1.6, "chg_5y": 23, "chg_1y": -3}, {"id": "ES-5", "country": "Spain", "food": "Rice", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 1.7, "price_2025": 2.4, "price_2026": 2.4, "chg_5y": 38, "chg_1y": 0}, {"id": "ES-6", "country": "Spain", "food": "Fish", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 8.4, "price_2025": 10.7, "price_2026": 11.2, "chg_5y": 33, "chg_1y": 4}, {"id": "ES-7", "country": "Spain", "food": "Dried lentils", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 1.8, "price_2025": 2.5, "price_2026": 2.4, "chg_5y": 32, "chg_1y": -6}, {"id": "ES-8", "country": "Spain", "food": "Eggs", "unit": "kg", "currency": "EUR", "base_year": "2021", "price_base": 2.5, "price_2025": 3.8, "price_2026": 4.3, "chg_5y": 72, "chg_1y": 13}, {"id": "ES-9", "country": "Spain", "food": "Olive oil", "unit": "litre", "currency": "EUR", "base_year": "2021", "price_base": 3, "price_2025": 6, "price_2026": 4.6, "chg_5y": 51, "chg_1y": -24}, {"id": "ES-10", "country": "Spain", "food": "Semi-skimmed milk", "unit": "litre", "currency": "EUR", "base_year": "2021", "price_base": 0.7, "price_2025": 1, "price_2026": 1, "chg_5y": 35, "chg_1y": 0}, {"id": "BR-0", "country": "Brazil", "food": "Rice", "unit": "kg", "currency": "BRL", "base_year": "2021", "price_base": 5.1, "price_2025": 5.4, "price_2026": 4.6, "chg_5y": -9, "chg_1y": -14.3}, {"id": "BR-1", "country": "Brazil", "food": "Black beans (feijão)", "unit": "kg", "currency": "BRL", "base_year": "2021", "price_base": 7.9, "price_2025": 6.5, "price_2026": 9.2, "chg_5y": 16, "chg_1y": 42.2}, {"id": "BR-2", "country": "Brazil", "food": "Cassava flour", "unit": "kg", "currency": "BRL", "base_year": "2021", "price_base": 4.5, "price_2025": 5.7, "price_2026": 5.5, "chg_5y": 21, "chg_1y": -3.4}, {"id": "BR-3", "country": "Brazil", "food": "Bread", "unit": "kg", "currency": "BRL", "base_year": "2021", "price_base": 12.3, "price_2025": 17, "price_2026": 17.7, "chg_5y": 44, "chg_1y": 4.2}, {"id": "BR-4", "country": "Brazil", "food": "Coffee", "unit": "kg", "currency": "BRL", "base_year": "2021", "price_base": 21, "price_2025": 69.1, "price_2026": 57.6, "chg_5y": 174, "chg_1y": -16.6}, {"id": "BR-5", "country": "Brazil", "food": "Meat", "unit": "kg", "currency": "BRL", "base_year": "2021", "price_base": 40.7, "price_2025": 45.4, "price_2026": 49.4, "chg_5y": 21, "chg_1y": 8.7}, {"id": "BR-6", "country": "Brazil", "food": "Milk", "unit": "litre", "currency": "BRL", "base_year": "2021", "price_base": 4.8, "price_2025": 6.4, "price_2026": 6.8, "chg_5y": 41, "chg_1y": 6.4}, {"id": "ID-0", "country": "Indonesia", "food": "Rice (medium)", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 13400, "price_2025": 16151, "price_2026": 17000, "chg_5y": 27, "chg_1y": 5}, {"id": "ID-1", "country": "Indonesia", "food": "Cooking oil", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 17350, "price_2025": 22051, "price_2026": 24500, "chg_5y": 41, "chg_1y": 11}, {"id": "ID-2", "country": "Indonesia", "food": "Eggs", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 26050, "price_2025": 43787, "price_2026": 35050, "chg_5y": 35, "chg_1y": -20}, {"id": "ID-3", "country": "Indonesia", "food": "Chicken", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 39200, "price_2025": 43787, "price_2026": 49200, "chg_5y": 26, "chg_1y": 12}, {"id": "ID-4", "country": "Indonesia", "food": "Red bird's-eye chilli", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 62650, "price_2025": 81202, "price_2026": 123250, "chg_5y": 97, "chg_1y": 52}, {"id": "ID-5", "country": "Indonesia", "food": "Shallots", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 43454, "price_2025": 34489, "price_2026": 55000, "chg_5y": 27, "chg_1y": 60}, {"id": "ID-6", "country": "Indonesia", "food": "Tofu", "unit": "kg", "currency": "IDR", "base_year": "2021", "price_base": 11106, "price_2025": 13156, "price_2026": 14366, "chg_5y": 29, "chg_1y": 9}, {"id": "ID-7", "country": "Indonesia", "food": "Instant noodles", "unit": "pack", "currency": "IDR", "base_year": "2021", "price_base": 2767, "price_2025": 3536, "price_2026": 3706, "chg_5y": 34, "chg_1y": 5}, {"id": "TR-0", "country": "Türkiye", "food": "Tomatoes", "unit": "kg", "currency": "TRY", "base_year": "2021", "price_base": 6.6, "price_2025": 37.4, "price_2026": 54.4, "chg_5y": 730, "chg_1y": 46}, {"id": "TR-1", "country": "Türkiye", "food": "White cheese", "unit": "kg", "currency": "TRY", "base_year": "2021", "price_base": 43.2, "price_2025": 314.9, "price_2026": 403.2, "chg_5y": 833, "chg_1y": 28}, {"id": "TR-2", "country": "Türkiye", "food": "Butter", "unit": "kg", "currency": "TRY", "base_year": "2021", "price_base": 67.9, "price_2025": 448.3, "price_2026": 679.8, "chg_5y": 901, "chg_1y": 52}, {"id": "TR-3", "country": "Türkiye", "food": "Chicken", "unit": "kg", "currency": "TRY", "base_year": "2021", "price_base": 18.8, "price_2025": 115, "price_2026": 125.1, "chg_5y": 564, "chg_1y": 9}, {"id": "TR-4", "country": "Türkiye", "food": "Potatoes", "unit": "kg", "currency": "TRY", "base_year": "2021", "price_base": 2.42, "price_2025": 19.08, "price_2026": 34.4, "chg_5y": 1321, "chg_1y": 80}, {"id": "TR-5", "country": "Türkiye", "food": "Eggs", "unit": "each", "currency": "TRY", "base_year": "2021", "price_base": 1.11, "price_2025": 6.87, "price_2026": 6.62, "chg_5y": 496, "chg_1y": -4}, {"id": "TR-6", "country": "Türkiye", "food": "White bread", "unit": "kg", "currency": "TRY", "base_year": "2021", "price_base": 5, "price_2025": 40, "price_2026": null, "chg_5y": 900, "chg_1y": null}, {"id": "TR-7", "country": "Türkiye", "food": "Olive oil", "unit": "litre", "currency": "TRY", "base_year": "2021", "price_base": 51.3, "price_2025": 325.9, "price_2026": 351.3, "chg_5y": 585, "chg_1y": 8}, {"id": "TR-8", "country": "Türkiye", "food": "Sunflower oil", "unit": "litre", "currency": "TRY", "base_year": "2021", "price_base": 22.1, "price_2025": 96.7, "price_2026": 136.8, "chg_5y": 519, "chg_1y": 41}, {"id": "ZA-0", "country": "South Africa", "food": "Maize meal (pap)", "unit": "kg", "currency": "ZAR", "base_year": "2022", "price_base": 10.66, "price_2025": 17.09, "price_2026": 15.42, "chg_5y": 45, "chg_1y": -10}, {"id": "ZA-1", "country": "South Africa", "food": "White bread", "unit": "kg", "currency": "ZAR", "base_year": "2021", "price_base": 21.8, "price_2025": 27, "price_2026": 28, "chg_5y": 28, "chg_1y": 4}, {"id": "ZA-2", "country": "South Africa", "food": "Chicken portions", "unit": "kg", "currency": "ZAR", "base_year": "2021", "price_base": 71.9, "price_2025": 84.9, "price_2026": 87.3, "chg_5y": 21, "chg_1y": 3}, {"id": "ZA-3", "country": "South Africa", "food": "White sugar", "unit": "kg", "currency": "ZAR", "base_year": "2021", "price_base": 18.87, "price_2025": 26.6, "price_2026": 27.33, "chg_5y": 45, "chg_1y": 3}, {"id": "ZA-4", "country": "South Africa", "food": "Potatoes", "unit": "kg", "currency": "ZAR", "base_year": "2021", "price_base": 14.8, "price_2025": 17.7, "price_2026": 19.5, "chg_5y": 31, "chg_1y": 10}, {"id": "ZA-5", "country": "South Africa", "food": "Onions", "unit": "kg", "currency": "ZAR", "base_year": "2021", "price_base": 14.42, "price_2025": 22.4, "price_2026": 31.43, "chg_5y": 118, "chg_1y": 40}, {"id": "ZA-6", "country": "South Africa", "food": "Full cream milk", "unit": "litre", "currency": "ZAR", "base_year": "2021", "price_base": 15.1, "price_2025": 17.7, "price_2026": 17.9, "chg_5y": 19, "chg_1y": 1}, {"id": "ZA-7", "country": "South Africa", "food": "Sunflower oil", "unit": "litre", "currency": "ZAR", "base_year": "2021", "price_base": 41.3, "price_2025": 49.2, "price_2026": 50.8, "chg_5y": 23, "chg_1y": 3}, {"id": "CH-0", "country": "Switzerland", "food": "Gruyère", "unit": "kg", "currency": "CHF", "base_year": "2021", "price_base": 19.92, "price_2025": 21.08, "price_2026": 21.62, "chg_5y": 8.5, "chg_1y": 2.6}, {"id": "CH-1", "country": "Switzerland", "food": "Bread", "unit": "kg", "currency": "CHF", "base_year": "2021", "price_base": 1.98, "price_2025": 2.3, "price_2026": 2.15, "chg_5y": 8.6, "chg_1y": -6.5}, {"id": "CH-2", "country": "Switzerland", "food": "Butter", "unit": "kg", "currency": "CHF", "base_year": "2021", "price_base": 16.3, "price_2025": 17.85, "price_2026": 17.63, "chg_5y": 8.2, "chg_1y": -1.2}, {"id": "CH-3", "country": "Switzerland", "food": "Potatoes", "unit": "kg", "currency": "CHF", "base_year": "2021", "price_base": 1.42, "price_2025": 1.4, "price_2026": 1.58, "chg_5y": 11.3, "chg_1y": 12.9}, {"id": "CH-4", "country": "Switzerland", "food": "Apples", "unit": "kg", "currency": "CHF", "base_year": "2021", "price_base": 3.29, "price_2025": 2.9, "price_2026": 2.73, "chg_5y": -17.0, "chg_1y": -5.9}, {"id": "CH-5", "country": "Switzerland", "food": "Eggs", "unit": "each", "currency": "CHF", "base_year": "2021", "price_base": 0.58, "price_2025": 0.61, "price_2026": 0.63, "chg_5y": 8.6, "chg_1y": 3.3}, {"id": "CH-6", "country": "Switzerland", "food": "Milk", "unit": "litre", "currency": "CHF", "base_year": "2021", "price_base": 1.62, "price_2025": 1.73, "price_2026": 1.71, "chg_5y": 5.6, "chg_1y": -1.2}, {"id": "NL-0", "country": "Netherlands", "food": "Wholewheat bread", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 4.2, "price_2025": 4.4, "price_2026": 4.5, "chg_5y": 7.6, "chg_1y": 3.7}, {"id": "NL-1", "country": "Netherlands", "food": "Belegen cheese", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 19.5, "price_2025": 19.8, "price_2026": 20, "chg_5y": 2.5, "chg_1y": 1.2}, {"id": "NL-2", "country": "Netherlands", "food": "Butter", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 12.8, "price_2025": 13.4, "price_2026": 13.4, "chg_5y": 5.0, "chg_1y": 0}, {"id": "NL-3", "country": "Netherlands", "food": "Potatoes", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 1.7, "price_2025": 2.2, "price_2026": 2.4, "chg_5y": 35.6, "chg_1y": 5.4}, {"id": "NL-4", "country": "Netherlands", "food": "Ground beef", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 9.5, "price_2025": 10, "price_2026": 11.5, "chg_5y": 21.1, "chg_1y": 15.0}, {"id": "NL-5", "country": "Netherlands", "food": "Eggs", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 3, "price_2025": 3, "price_2026": 3.2, "chg_5y": 5, "chg_1y": 5}, {"id": "NL-6", "country": "Netherlands", "food": "Apples", "unit": "kg", "currency": "EUR", "base_year": "2022", "price_base": 1.7, "price_2025": 2, "price_2026": 1.8, "chg_5y": 7.8, "chg_1y": -10.1}, {"id": "NL-7", "country": "Netherlands", "food": "Milk", "unit": "litre", "currency": "EUR", "base_year": "2022", "price_base": 1.4, "price_2025": 1.3, "price_2026": 1.3, "chg_5y": -7.2, "chg_1y": 0}, {"id": "SN-0", "country": "Senegal", "food": "Broken rice", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 318, "price_2025": 361, "price_2026": 310, "chg_5y": -2.5, "chg_1y": -14}, {"id": "SN-1", "country": "Senegal", "food": "Local onions", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 406, "price_2025": 538, "price_2026": 459, "chg_5y": 13, "chg_1y": -15}, {"id": "SN-2", "country": "Senegal", "food": "Powdered milk", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 2678, "price_2025": 2934, "price_2026": 2925, "chg_5y": 9, "chg_1y": 0}, {"id": "SN-3", "country": "Senegal", "food": "Sardinella (yaboye)", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 849, "price_2025": 1252, "price_2026": 1207, "chg_5y": 42, "chg_1y": -4}, {"id": "SN-4", "country": "Senegal", "food": "Broiler chicken", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 1766, "price_2025": 2154, "price_2026": 2288, "chg_5y": 30, "chg_1y": 6}, {"id": "SN-5", "country": "Senegal", "food": "Granulated sugar", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 636, "price_2025": 601, "price_2026": 600, "chg_5y": -5.7, "chg_1y": 0}, {"id": "SN-6", "country": "Senegal", "food": "Green tea", "unit": "kg", "currency": "XOF", "base_year": "2021", "price_base": 2610, "price_2025": 2940, "price_2026": 2940, "chg_5y": 13, "chg_1y": 0}, {"id": "SN-7", "country": "Senegal", "food": "Peanut oil", "unit": "litre", "currency": "XOF", "base_year": "2021", "price_base": 1453, "price_2025": 1897, "price_2026": 1921, "chg_5y": 32, "chg_1y": 1}, {"id": "SN-8", "country": "Senegal", "food": "Baguette", "unit": "each", "currency": "XOF", "base_year": "2021", "price_base": 153, "price_2025": 154, "price_2026": 154, "chg_5y": 1, "chg_1y": 0}, {"id": "KE-0", "country": "Kenya", "food": "Maize flour", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 57.3, "price_2025": 74.6, "price_2026": 79.5, "chg_5y": 39, "chg_1y": 7}, {"id": "KE-1", "country": "Kenya", "food": "Beans", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 129.6, "price_2025": 181, "price_2026": 185.8, "chg_5y": 43, "chg_1y": 3}, {"id": "KE-2", "country": "Kenya", "food": "Sukuma wiki (kale)", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 56.6, "price_2025": 91.6, "price_2026": 122.3, "chg_5y": 116, "chg_1y": 34}, {"id": "KE-3", "country": "Kenya", "food": "Cooking fat", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 261.2, "price_2025": 351.06, "price_2026": 365.32, "chg_5y": 40, "chg_1y": 4}, {"id": "KE-4", "country": "Kenya", "food": "Sugar", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 113.7, "price_2025": 184.35, "price_2026": 163.84, "chg_5y": 44, "chg_1y": -11}, {"id": "KE-5", "country": "Kenya", "food": "Tomatoes", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 56.24, "price_2025": 87.88, "price_2026": 106.4, "chg_5y": 89, "chg_1y": 21}, {"id": "KE-6", "country": "Kenya", "food": "Bread", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 130.425, "price_2025": 166.1, "price_2026": 167.225, "chg_5y": 28, "chg_1y": 1}, {"id": "KE-7", "country": "Kenya", "food": "Beef with bones", "unit": "kg", "currency": "KES", "base_year": "2021", "price_base": 485.15, "price_2025": 701.67, "price_2026": 789.29, "chg_5y": 63, "chg_1y": 12}, {"id": "KE-8", "country": "Kenya", "food": "Cooking oil", "unit": "litre", "currency": "KES", "base_year": "2021", "price_base": 274.22, "price_2025": 343.44, "price_2026": 361.04, "chg_5y": 32, "chg_1y": 5}, {"id": "KE-9", "country": "Kenya", "food": "Unpacketed milk", "unit": "litre", "currency": "KES", "base_year": "2021", "price_base": 59.58, "price_2025": 72.03, "price_2026": 80.58, "chg_5y": 35, "chg_1y": 12}, {"id": "KE-10", "country": "Kenya", "food": "Packeted milk", "unit": "litre", "currency": "KES", "base_year": "2021", "price_base": 100.04, "price_2025": 112.1, "price_2026": 128.26, "chg_5y": 28, "chg_1y": 14}, {"id": "KE-11", "country": "Kenya", "food": "Eggs", "unit": "each", "currency": "KES", "base_year": "2021", "price_base": 14.82, "price_2025": 19.22, "price_2026": 20.92, "chg_5y": 41, "chg_1y": 9}, {"id": "GB-0", "country": "UK", "food": "Eggs", "unit": "each", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 84, "chg_1y": null}, {"id": "GB-1", "country": "UK", "food": "White potatoes", "unit": "kg", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 72, "chg_1y": null}, {"id": "GB-2", "country": "UK", "food": "Carrots", "unit": "kg", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 62, "chg_1y": null}, {"id": "GB-3", "country": "UK", "food": "Fresh tomatoes", "unit": "kg", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 57, "chg_1y": null}, {"id": "GB-4", "country": "UK", "food": "Chicken breast", "unit": "kg", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 40, "chg_1y": null}, {"id": "GB-5", "country": "UK", "food": "Baked beans", "unit": "tin", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 39, "chg_1y": null}, {"id": "GB-6", "country": "UK", "food": "Semi-skimmed milk", "unit": "litre", "currency": "GBP", "base_year": "2021", "price_base": null, "price_2025": null, "price_2026": null, "chg_5y": 37, "chg_1y": null}], "basket": [{"id": "ES-b0", "country": "Spain", "food": "Bread", "unit": "kg", "qty_base": 11, "qty_2025": 9.8, "qty_2026": 9.2, "chg": -16.4}, {"id": "ES-b1", "country": "Spain", "food": "Chicken fillets", "unit": "kg", "qty_base": 3, "qty_2025": 2.5, "qty_2026": 2.5, "chg": -16.7}, {"id": "ES-b2", "country": "Spain", "food": "Fresh potatoes", "unit": "kg", "qty_base": 4.5, "qty_2025": 3.1, "qty_2026": 3.3, "chg": -26.7}, {"id": "ES-b3", "country": "Spain", "food": "Tomatoes", "unit": "kg", "qty_base": 4, "qty_2025": 3.1, "qty_2026": 2.9, "chg": -27.5}, {"id": "ES-b4", "country": "Spain", "food": "Oranges", "unit": "kg", "qty_base": 3, "qty_2025": 2.4, "qty_2026": 2.4, "chg": -20.0}, {"id": "ES-b5", "country": "Spain", "food": "Rice", "unit": "kg", "qty_base": 2, "qty_2025": 1.4, "qty_2026": 1.5, "chg": -25.0}, {"id": "ES-b6", "country": "Spain", "food": "Fish", "unit": "kg", "qty_base": 3, "qty_2025": 2.4, "qty_2026": 2.3, "chg": -23.3}, {"id": "ES-b7", "country": "Spain", "food": "Dried lentils", "unit": "kg", "qty_base": 1, "qty_2025": 0.7, "qty_2026": 0.8, "chg": -20.0}, {"id": "ES-b8", "country": "Spain", "food": "Eggs", "unit": "kg", "qty_base": 1, "qty_2025": 0.7, "qty_2026": 0.6, "chg": -40.0}, {"id": "ES-b9", "country": "Spain", "food": "Semi-skimmed milk", "unit": "litre", "qty_base": 3, "qty_2025": 2.2, "qty_2026": 2.2, "chg": -26.7}, {"id": "ES-b10", "country": "Spain", "food": "Olive oil", "unit": "litre", "qty_base": 1.5, "qty_2025": 0.8, "qty_2026": 1.0, "chg": -33.3}, {"id": "BR-b0", "country": "Brazil", "food": "Rice", "unit": "kg", "qty_base": 7, "qty_2025": 6.6, "qty_2026": 7.7, "chg": 10.0}, {"id": "BR-b1", "country": "Brazil", "food": "Black beans (feijão)", "unit": "kg", "qty_base": 5, "qty_2025": 6.1, "qty_2026": 4.3, "chg": -14.0}, {"id": "BR-b2", "country": "Brazil", "food": "Cassava flour", "unit": "kg", "qty_base": 4.5, "qty_2025": 3.6, "qty_2026": 3.7, "chg": -17.8}, {"id": "BR-b3", "country": "Brazil", "food": "Bread", "unit": "kg", "qty_base": 13, "qty_2025": 9.4, "qty_2026": 9.0, "chg": -30.8}, {"id": "BR-b4", "country": "Brazil", "food": "Coffee", "unit": "kg", "qty_base": 1, "qty_2025": 0.3, "qty_2026": 0.4, "chg": -60.0}, {"id": "BR-b5", "country": "Brazil", "food": "Meat", "unit": "kg", "qty_base": 7, "qty_2025": 6.3, "qty_2026": 5.8, "chg": -17.1}, {"id": "BR-b6", "country": "Brazil", "food": "Milk", "unit": "litre", "qty_base": 8, "qty_2025": 6, "qty_2026": 5.7, "chg": -28.7}, {"id": "ID-b0", "country": "Indonesia", "food": "Rice (medium)", "unit": "kg", "qty_base": 18, "qty_2025": 14.9, "qty_2026": 14.2, "chg": -21.1}, {"id": "ID-b1", "country": "Indonesia", "food": "Cooking oil", "unit": "kg", "qty_base": 3, "qty_2025": 2.6, "qty_2026": 2.1, "chg": -30.0}, {"id": "ID-b2", "country": "Indonesia", "food": "Eggs", "unit": "kg", "qty_base": 5, "qty_2025": 3, "qty_2026": 3.7, "chg": -26.0}, {"id": "ID-b3", "country": "Indonesia", "food": "Chicken", "unit": "kg", "qty_base": 15, "qty_2025": 13.4, "qty_2026": 12, "chg": -20.0}, {"id": "ID-b4", "country": "Indonesia", "food": "Red bird's-eye chilli", "unit": "kg", "qty_base": 2, "qty_2025": 1.5, "qty_2026": 1, "chg": -50.0}, {"id": "ID-b5", "country": "Indonesia", "food": "Shallots", "unit": "kg", "qty_base": 10, "qty_2025": 12.6, "qty_2026": 7.9, "chg": -21.0}, {"id": "ID-b6", "country": "Indonesia", "food": "Tofu", "unit": "kg", "qty_base": 8.38, "qty_2025": 7.1, "qty_2026": 6.5, "chg": -22.4}, {"id": "ID-b7", "country": "Indonesia", "food": "Instant noodles", "unit": "pack", "qty_base": 10, "qty_2025": 7.8, "qty_2026": 7.5, "chg": -25.0}, {"id": "ZA-b0", "country": "South Africa", "food": "Maize meal (pap)", "unit": "kg", "qty_base": 20.1, "qty_2025": 12.5, "qty_2026": 13.9, "chg": -30.8}, {"id": "ZA-b1", "country": "South Africa", "food": "White bread", "unit": "kg", "qty_base": 10.1, "qty_2025": 8.1, "qty_2026": 7.8, "chg": -22.8}, {"id": "ZA-b2", "country": "South Africa", "food": "Chicken portions", "unit": "kg", "qty_base": 8.0, "qty_2025": 6.8, "qty_2026": 6.6, "chg": -17.5}, {"id": "ZA-b3", "country": "South Africa", "food": "White sugar", "unit": "kg", "qty_base": 5.0, "qty_2025": 3.6, "qty_2026": 3.5, "chg": -30.0}, {"id": "ZA-b4", "country": "South Africa", "food": "Potatoes", "unit": "kg", "qty_base": 10.1, "qty_2025": 8.4, "qty_2026": 7.6, "chg": -24.8}, {"id": "ZA-b5", "country": "South Africa", "food": "Onions", "unit": "kg", "qty_base": 10.1, "qty_2025": 6.5, "qty_2026": 4.6, "chg": -54.5}, {"id": "ZA-b6", "country": "South Africa", "food": "Fresh milk", "unit": "litre", "qty_base": 12.1, "qty_2025": 10.2, "qty_2026": 10.2, "chg": -15.7}, {"id": "ZA-b7", "country": "South Africa", "food": "Sunflower oil", "unit": "litre", "qty_base": 4.0, "qty_2025": 3.4, "qty_2026": 3.3, "chg": -17.5}, {"id": "CH-b0", "country": "Switzerland", "food": "Gruyère", "unit": "kg", "qty_base": 1.5, "qty_2025": 1.4, "qty_2026": 1.4, "chg": -6.7}, {"id": "CH-b1", "country": "Switzerland", "food": "Bread", "unit": "kg", "qty_base": 8, "qty_2025": 6.9, "qty_2026": 7.4, "chg": -7.5}, {"id": "CH-b2", "country": "Switzerland", "food": "Butter", "unit": "kg", "qty_base": 0.5, "qty_2025": 0.5, "qty_2026": 0.5, "chg": 0.0}, {"id": "CH-b3", "country": "Switzerland", "food": "Potatoes", "unit": "kg", "qty_base": 8, "qty_2025": 8.1, "qty_2026": 7.2, "chg": -10.0}, {"id": "CH-b4", "country": "Switzerland", "food": "Apples", "unit": "kg", "qty_base": 3, "qty_2025": 3.4, "qty_2026": 3.6, "chg": 20.0}, {"id": "CH-b5", "country": "Switzerland", "food": "Milk", "unit": "litre", "qty_base": 10, "qty_2025": 9.4, "qty_2026": 9.5, "chg": -5.0}, {"id": "CH-b6", "country": "Switzerland", "food": "Eggs", "unit": "each", "qty_base": 15, "qty_2025": 14.3, "qty_2026": 13.8, "chg": -8.0}, {"id": "NL-b0", "country": "Netherlands", "food": "Wholewheat bread", "unit": "kg", "qty_base": 2.0, "qty_2025": 1.9, "qty_2026": 1.9, "chg": -5.0}, {"id": "NL-b1", "country": "Netherlands", "food": "Belegen cheese", "unit": "kg", "qty_base": 1.5, "qty_2025": 1.5, "qty_2026": 1.5, "chg": 0.0}, {"id": "NL-b2", "country": "Netherlands", "food": "Butter", "unit": "kg", "qty_base": 1.0, "qty_2025": 1.0, "qty_2026": 1.0, "chg": 0.0}, {"id": "NL-b3", "country": "Netherlands", "food": "Potatoes", "unit": "kg", "qty_base": 5.0, "qty_2025": 3.9, "qty_2026": 3.6, "chg": -28.0}, {"id": "NL-b4", "country": "Netherlands", "food": "Ground beef", "unit": "kg", "qty_base": 2.0, "qty_2025": 1.9, "qty_2026": 1.7, "chg": -15.0}, {"id": "NL-b5", "country": "Netherlands", "food": "Apples", "unit": "kg", "qty_base": 4.0, "qty_2025": 3.4, "qty_2026": 3.8, "chg": -5.0}, {"id": "NL-b6", "country": "Netherlands", "food": "Milk", "unit": "litre", "qty_base": 4.0, "qty_2025": 4.3, "qty_2026": 4.3, "chg": 7.5}, {"id": "NL-b7", "country": "Netherlands", "food": "Eggs", "unit": "each", "qty_base": 30.2, "qty_2025": 30.2, "qty_2026": 28.3, "chg": -6.3}, {"id": "SN-b0", "country": "Senegal", "food": "Broken rice", "unit": "kg", "qty_base": 20, "qty_2025": 17.62, "qty_2026": 20.52, "chg": 2.6}, {"id": "SN-b1", "country": "Senegal", "food": "Local onions", "unit": "kg", "qty_base": 12, "qty_2025": 9.06, "qty_2026": 10.61, "chg": -11.6}, {"id": "SN-b2", "country": "Senegal", "food": "Powdered milk", "unit": "kg", "qty_base": 2.5, "qty_2025": 2.28, "qty_2026": 2.29, "chg": -8.4}, {"id": "SN-b3", "country": "Senegal", "food": "Sardinella (yaboye)", "unit": "kg", "qty_base": 20, "qty_2025": 13.56, "qty_2026": 14.07, "chg": -29.6}, {"id": "SN-b4", "country": "Senegal", "food": "Broiler chicken", "unit": "kg", "qty_base": 9, "qty_2025": 7.38, "qty_2026": 6.95, "chg": -22.8}, {"id": "SN-b5", "country": "Senegal", "food": "Granulated sugar", "unit": "kg", "qty_base": 4, "qty_2025": 4.23, "qty_2026": 4.24, "chg": 6.0}, {"id": "SN-b6", "country": "Senegal", "food": "Green tea", "unit": "kg", "qty_base": 0.5, "qty_2025": 0.44, "qty_2026": 0.44, "chg": -12.0}, {"id": "SN-b7", "country": "Senegal", "food": "Peanut oil", "unit": "litre", "qty_base": 5, "qty_2025": 3.83, "qty_2026": 3.78, "chg": -24.4}, {"id": "SN-b8", "country": "Senegal", "food": "Baguette", "unit": "each", "qty_base": 24, "qty_2025": 23.84, "qty_2026": 23.84, "chg": -0.7}, {"id": "KE-b0", "country": "Kenya", "food": "Maize flour", "unit": "kg", "qty_base": 30, "qty_2025": 23.0, "qty_2026": 21.6, "chg": -28.0}, {"id": "KE-b1", "country": "Kenya", "food": "Beans", "unit": "kg", "qty_base": 10, "qty_2025": 7.2, "qty_2026": 7.0, "chg": -30.0}, {"id": "KE-b2", "country": "Kenya", "food": "Sukuma wiki (kale)", "unit": "kg", "qty_base": 15, "qty_2025": 9.3, "qty_2026": 6.9, "chg": -54.0}, {"id": "KE-b3", "country": "Kenya", "food": "Cooking fat", "unit": "kg", "qty_base": 2, "qty_2025": 1.5, "qty_2026": 1.4, "chg": -30.0}, {"id": "KE-b4", "country": "Kenya", "food": "Sugar", "unit": "kg", "qty_base": 8, "qty_2025": 4.9, "qty_2026": 5.6, "chg": -30.0}, {"id": "KE-b5", "country": "Kenya", "food": "Tomatoes", "unit": "kg", "qty_base": 8, "qty_2025": 5.1, "qty_2026": 4.2, "chg": -47.5}, {"id": "KE-b6", "country": "Kenya", "food": "Bread", "unit": "kg", "qty_base": 10, "qty_2025": 7.9, "qty_2026": 7.8, "chg": -22.0}, {"id": "KE-b7", "country": "Kenya", "food": "Beef with bones", "unit": "kg", "qty_base": 3, "qty_2025": 2.1, "qty_2026": 1.8, "chg": -40.0}, {"id": "KE-b8", "country": "Kenya", "food": "Cooking oil", "unit": "litre", "qty_base": 5, "qty_2025": 4.0, "qty_2026": 3.8, "chg": -24.0}, {"id": "KE-b9", "country": "Kenya", "food": "Unpacketed milk", "unit": "litre", "qty_base": 20, "qty_2025": 16.5, "qty_2026": 14.8, "chg": -26.0}, {"id": "KE-b10", "country": "Kenya", "food": "Packeted milk", "unit": "litre", "qty_base": 10, "qty_2025": 8.9, "qty_2026": 7.8, "chg": -22.0}, {"id": "KE-b11", "country": "Kenya", "food": "Eggs", "unit": "each", "qty_base": 60, "qty_2025": 46.26, "qty_2026": 42.5, "chg": -29.2}, {"id": "GB-b0", "country": "UK", "food": "Semi-skimmed milk", "unit": "litre", "qty_base": 12, "qty_2025": null, "qty_2026": 8, "chg": -33.3}, {"id": "GB-b1", "country": "UK", "food": "Eggs", "unit": "each", "qty_base": 24, "qty_2025": null, "qty_2026": 13, "chg": -45.8}], "totals": [{"country": "Spain", "iso": "ES", "budget": "€100", "base_year": "2021", "kg_base": 32.5, "kg_2025": 26.1, "kg_2026": 25.5, "chg_kg": -22, "note": "National household panel (MAPA), July figures"}, {"country": "Brazil", "iso": "BR", "budget": "R$600", "base_year": "2021", "kg_base": 37.5, "kg_2025": 32.3, "kg_2026": 30.8, "chg_kg": -18, "note": "Average of 17 state capitals (DIEESE), July figures"}, {"country": "Indonesia", "iso": "ID", "budget": "Rp1,692,072 (€100)", "base_year": "2021", "kg_base": 61.4, "kg_2025": 54.9, "kg_2026": 47.4, "chg_kg": -23, "note": "Modern retail markets, 35 provinces (Bank Indonesia PIHPS), October"}, {"country": "Türkiye", "iso": "TR", "budget": "€100 (adjusted for lira depreciation)", "base_year": "2021", "kg_base": 68.8, "kg_2025": null, "kg_2026": 37.9, "chg_kg": -45, "note": "Nominal lira prices (TZOB), adjusted for the lira's depreciation. Food-by-food quantities under this final method and the 2025 total are not yet published."}, {"country": "South Africa", "iso": "ZA", "budget": "R1,748 (€100)", "base_year": "2021", "kg_base": 63.3, "kg_2025": 45.9, "kg_2026": 44.1, "chg_kg": -30, "note": "Retail prices, September. Maize meal compares 2022 with 2026, as 2021 prices were not available."}, {"country": "Switzerland", "iso": "CH", "budget": "CHF 100", "base_year": "2021", "kg_base": 21, "kg_2025": 20.3, "kg_2026": 20.0, "chg_kg": -5, "note": "Retail prices"}, {"country": "Netherlands", "iso": "NL", "budget": "€100", "base_year": "2022", "kg_base": 15.6, "kg_2025": 13.6, "kg_2026": 13.4, "chg_kg": -14, "note": "Albert Heijn prices; baseline is late 2022, not 2021"}, {"country": "Senegal", "iso": "SN", "budget": "FCFA 65,596 (€100)", "base_year": "2021", "kg_base": 68, "kg_2025": 54.57, "kg_2026": 59.12, "chg_kg": -13, "note": "Dakar only, not national"}, {"country": "Kenya", "iso": "KE", "budget": "KES 12,976 (€100)", "base_year": "2021", "kg_base": 86, "kg_2025": 60.9, "kg_2026": 56.4, "chg_kg": -34, "note": "Retail prices; basket at 2021 exchange rate"}, {"country": "UK", "iso": "GB", "budget": "£100", "base_year": "2021", "kg_base": 41.37, "kg_2025": null, "kg_2026": 28.73, "chg_kg": -31, "note": "Fixed £100 budget. Only some of the 11 foods and no 2025 figures are published so far."}], "festive": [{"id": "F6", "country": "Türkiye", "dish": "Güllaç sheets", "desc": "400 g packet of pastry sheets", "currency": "TRY", "cost_base": 24.9, "cost_2026": 422, "chg": 1594.8}, {"id": "F5", "country": "Türkiye", "dish": "Ramazan pidesi", "desc": "Ramadan bread, price per kg", "currency": "TRY", "cost_base": 12, "cost_2026": 100, "chg": 733.3}, {"id": "F11", "country": "Kenya", "dish": "Ugali and sukuma wiki", "desc": "Core ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 61}, {"id": "F0", "country": "Spain", "dish": "Tortilla de patata", "desc": "Potatoes, eggs and olive oil, serves 10", "currency": "EUR", "cost_base": 5.01, "cost_2026": 7.79, "chg": 55.5}, {"id": "F12", "country": "UK", "dish": "Fish and chips", "desc": "Core ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 54}, {"id": "F13", "country": "Brazil", "dish": "Christmas rabanada", "desc": "Core ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 38}, {"id": "F14", "country": "UK", "dish": "Chicken tikka masala", "desc": "Core ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 35}, {"id": "F3", "country": "Indonesia", "dish": "Nasi goreng", "desc": "Six main ingredients, serves 10 to 12", "currency": "IDR", "cost_base": 64682, "cost_2026": 85340, "chg": 31.9}, {"id": "F15", "country": "Senegal", "dish": "Thiéboudienne", "desc": "Core priced ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 31}, {"id": "F8", "country": "South Africa", "dish": "Bunny chow", "desc": "Chicken curry bunny chow for 10", "currency": "ZAR", "cost_base": 265, "cost_2026": 346, "chg": 30.6}, {"id": "F2", "country": "Spain", "dish": "Roscón de Reyes", "desc": "Priced ingredients of a homemade ring cake", "currency": "EUR", "cost_base": 4.93, "cost_2026": 6.38, "chg": 29.4}, {"id": "F1", "country": "Spain", "dish": "Jamón Serrano", "desc": "1 kg cured ham platter for 10", "currency": "EUR", "cost_base": 14.39, "cost_2026": 18.44, "chg": 28.1}, {"id": "F16", "country": "Senegal", "dish": "Chicken yassa", "desc": "Core ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 27}, {"id": "F4", "country": "Indonesia", "dish": "Rendang", "desc": "Main ingredients for 10, incl. packaged coconut milk (+79%)", "currency": "IDR", "cost_base": null, "cost_2026": null, "chg": 25}, {"id": "F7", "country": "South Africa", "dish": "Braai", "desc": "Boerewors, chops, sides and bread for 10", "currency": "ZAR", "cost_base": 668, "cost_2026": 764, "chg": 14.4}, {"id": "F17", "country": "Brazil", "dish": "Feijoada", "desc": "Main priced ingredients, serves 10", "currency": "", "cost_base": null, "cost_2026": null, "chg": 13}, {"id": "F9", "country": "Switzerland", "dish": "Rösti", "desc": "2.5 kg potatoes and 150 g butter, serves 10", "currency": "CHF", "cost_base": 6.0, "cost_2026": 6.59, "chg": 9.8}, {"id": "F10", "country": "Netherlands", "dish": "Oliebollen", "desc": "About 30 oliebollen, late 2022 to early 2026", "currency": "EUR", "cost_base": 13.39, "cost_2026": 9.37, "chg": -30.0}]};
+window.dash = (function () {
+  const data = window.__GP_DATA__, calcs = {}, cache = {}, draws = {};
+  const colors = ['#66b821', '#0b7a75', '#e2702f', '#3b6fd8', '#a855c7', '#d64527', '#b7860b', '#2a9d8f', '#7a5c3a', '#e05297', '#4d5b6a', '#8ab17d'];
+  function get(id) {
+    if (data[id]) return { status: 'ok', data: data[id] };
+    if (calcs[id]) {
+      if (!(id in cache)) cache[id] = calcs[id].fn(...calcs[id].inputs.map((i) => get(i).data));
+      return { status: 'ok', data: cache[id] };
+    }
+    return { status: 'missing', data: [] };
+  }
+  function run(name) {
+    const fn = draws[name]; if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error(name, e); } });
+  }
+  return {
+    colors,
+    data: get,
+    calc: (id, def) => { calcs[id] = def; },
+    loader: () => {},
+    onData: (fn) => fn(),
+    draw: (name, fn) => { if (fn) draws[name] = fn; else run(name); },
+    setLink: (name) => { try { history.replaceState(null, '', '#' + name); } catch (e) {} },
+    params: () => ({}), setParams: () => {}, resetParams: () => {}, refresh: () => {},
+    _runAll: () => Object.keys(draws).forEach(run)
+  };
+})();
+</script>
+<script>
+window.GP = (function () {
+  const state = { country: 'South Africa', year: '2026', mode: '5y' };
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const CUR = { GBP: '£', EUR: '€', BRL: 'R$', IDR: 'Rp', TRY: '₺', ZAR: 'R', CHF: 'CHF ', XOF: 'FCFA ', KES: 'KES ' };
+  const played = new Set();
+  const embed = new URLSearchParams(location.search).get('embed') === '1';
+  if (embed) {
+    document.documentElement.classList.add('gp-embed');
+    const post = () => parent.postMessage({ type: 'gp-food-height', height: document.documentElement.scrollHeight }, '*');
+    if ('ResizeObserver' in window) new ResizeObserver(post).observe(document.documentElement);
+    window.addEventListener('load', post);
+  }
+  function go(el) {
+    if (!el) return;
+    if (embed) parent.postMessage({ type: 'gp-food-scroll', top: el.getBoundingClientRect().top + window.scrollY }, '*');
+    else el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+  }
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const num = (v) => (v == null || isNaN(v)) ? '—' : d3.format(Number.isInteger(+v) ? ',.0f' : ',.2~f')(+v);
+  const pct = (v) => (v > 0 ? '+' : '') + num(v) + '%';
+  const money = (v, cur) => v == null ? 'not published' : (CUR[cur] || '') + d3.format(Math.abs(v) >= 1000 ? ',.0f' : ',.2f')(v);
+  const pal = ['#198700', '#d43b57', '#167f82', '#9a6c00', '#1f4912', '#9a2d4c', '#5c8a1e', '#45494c', '#cf5425', '#0f5a5c', '#b07d00', '#6b2236'];
+  const lossLevels = [
+    { max: 10, fill: '#66cc33', text: '#198700', label: 'Under 10%' },
+    { max: 20, fill: '#96dc4c', text: '#198700', label: '10 to 19%' },
+    { max: 30, fill: '#d0edab', text: '#198700', label: '20 to 29%' },
+    { max: 40, fill: '#eba28a', text: '#b8553a', label: '30 to 39%' },
+    { max: Infinity, fill: '#db4c41', text: '#9a2d4c', label: '40% or more' }
+  ];
+  const lossLevel = (v) => lossLevels.find((L) => v < L.max);
+  const fmt = (v, f) => f === 'num' ? num(v) : f === 'pct' ? pct(v) : (v == null ? '—' : String(v));
+  const loss = d3.scaleLinear().domain([0, 15, 30, 45]).range(['#ffe100', '#fcb600', '#d43b57', '#9a2d4c']).clamp(true);
+  const change = (v) => v <= 0 ? '#198700' : d3.scaleLinear().domain([0, 40, 150]).range(['#fcb600', '#d43b57', '#9a2d4c']).clamp(true)(v);
+  const unitLabel = (u) => u === 'litre' ? 'L' : u === 'kg' ? 'kg' : u === 'pack' ? 'packs' : '';
+  function firstPlay(name) { if (!motion || played.has(name)) return false; played.add(name); return true; }
+  function onView(el, fn) {
+    if (!motion || !('IntersectionObserver' in window)) { fn(); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, embed ? { threshold: 0.2 } : { root: document, threshold: 0.2 });
+    io.observe(el);
+  }
+  function tip(el) {
+    const t = document.createElement('div'); t.className = 'gp-tip'; el.appendChild(t);
+    return {
+      show(evt, title, lines) {
+        const s = document.createElement('strong'); s.textContent = title;
+        t.replaceChildren(s, ...lines.map((l) => { const d = document.createElement('div'); d.className = l[1] ? '' : 'm'; d.textContent = l[0]; return d; }));
+        const r = el.getBoundingClientRect(); const p = evt.touches ? evt.touches[0] : evt;
+        let x = p.clientX - r.left + 14, y = p.clientY - r.top + 14;
+        t.style.opacity = '1';
+        const w = t.offsetWidth, h = t.offsetHeight;
+        if (x + w > r.width) x = p.clientX - r.left - w - 14;
+        if (y + h > r.height) y = Math.max(0, p.clientY - r.top - h - 14);
+        t.style.left = Math.max(0, x) + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.style.opacity = '0'; }
+    };
+  }
+  function msg(el, d) { const p = document.createElement('p'); p.className = 'gp-msg'; p.textContent = d.status === 'error' ? 'This part could not load.' : '—'; el.replaceChildren(p); }
+  function mark(node, src, field, where, text) { node.dataset.source = src; node.dataset.field = field; node.dataset.where = where; node.textContent = text; return node; }
+  function select(country, from) {
+    if (state.country === country) return;
+    state.country = country; state.year = '2026';
+    sync();
+    ['cval', 'basketbars', 'priceline', 'pricebars', 'swarm', 'hexmap'].forEach((n) => dash.draw(n));
+    if (from !== 'chip') go(document.getElementById('basket'));
+  }
+  function sync() {
+    document.querySelectorAll('[data-country]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.country === state.country)));
+    document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.year === state.year)));
+    document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
+  }
+  return { embed, go, lossLevels, lossLevel, state, motion, enc, num, pct, money, pal, fmt, loss, change, unitLabel, firstPlay, onView, tip, msg, mark, select, sync, CUR };
+})();
+
+document.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => GP.select(b.dataset.country, 'chip')));
+document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => { GP.state.year = b.dataset.year; GP.sync(); dash.draw('basketbars'); }));
+document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => {
+  const t = document.getElementById(b.dataset.goto); if (!t) return;
+  if (t.tagName === 'DETAILS') t.open = true;
+  GP.go(t);
+  if (!GP.embed) dash.setLink(b.dataset.goto);
+}));
+(function () {
+  const btns = [...document.querySelectorAll('[data-goto]')];
+  const targets = btns.map((b) => document.getElementById(b.dataset.goto)).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const seen = new Map();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null));
+    const vis = [...seen.entries()].filter((x) => x[1] !== null).sort((a, b) => a[1] - b[1]);
+    const cur = vis.length ? vis[0][0] : null;
+    if (cur) btns.forEach((b) => b.setAttribute('aria-current', String(b.dataset.goto === cur)));
+  }, { root: document, rootMargin: '-130px 0px -55% 0px' });
+  targets.forEach((t) => io.observe(t));
+})();
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 300); }
+document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { GP.state.mode = b.dataset.mode; GP.sync(); dash.draw('pricebars'); }));
+</script>
+
+<script>
+dash.calc('kglost', {
+  title: 'Kilograms lost per basket',
+  description: 'Food by weight bought at the baseline minus food bought in 2026, for each country.',
+  inputs: ['totals'],
+  fn: (totals) => totals.map((t) => ({ country: t.country, kg_lost: Math.round((t.kg_base - t.kg_2026) * 10) / 10 }))
+});
+dash.calc('basketchg', {
+  title: 'Change in quantity bought',
+  description: 'Percentage change in what the fixed budget buys, from the baseline to 2025 and to 2026, for each food and for each country total by weight.',
+  inputs: ['basket', 'totals'],
+  fn: (basket, totals) => {
+    const c = (a, b) => (a == null || b == null) ? null : Math.round((b / a - 1) * 1000) / 10;
+    return basket.map((r) => ({ id: r.id, chg_2025: c(r.qty_base, r.qty_2025), chg_2026: c(r.qty_base, r.qty_2026) }))
+      .concat(totals.map((t) => ({ id: 'total-' + t.country, chg_2025: c(t.kg_base, t.kg_2025), chg_2026: c(t.kg_base, t.kg_2026) })));
+  }
+});
+dash.calc('priceindex', {
+  title: 'Price index, baseline = 100',
+  description: "Each food's price as an index: 100 at the baseline, then 100 plus the report's stated change to 2026, with 2025 worked back from the stated change between 2025 and 2026.",
+  inputs: ['prices'],
+  fn: (prices) => prices.map((p) => {
+    const i26 = 100 + p.chg_5y;
+    return { id: p.id, country: p.country, food: p.food, idx_base: 100, idx_2025: p.chg_1y == null ? null : Math.round(i26 / (1 + p.chg_1y / 100) * 10) / 10, idx_2026: Math.round(i26 * 10) / 10 };
+  })
+});
+
+dash.draw('cval', (el) => {
+  const src = el.dataset.vSrc, field = el.dataset.vField;
+  const d = dash.data(src);
+  if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+  const row = d.data.find((r) => r.country === GP.state.country);
+  if (!row) { el.textContent = '—'; return; }
+  el.replaceChildren(GP.mark(document.createElement('span'), src, field, 'country=' + GP.enc(row.country), GP.fmt(row[field], el.dataset.vFmt)));
+});
+</script>
+
+<script>
+/* Ranked columns: one per country, styled on the GP recognition scale */
+dash.draw('hexmap', (el) => {
+  const d = dash.data('totals');
+  if (d.status !== 'ok' || !d.data.length) { GP.msg(el, d); return; }
+  el.replaceChildren();
+  const rows = d.data.slice().sort((a, b) => a.chg_kg - b.chg_kg);
+  const W = el.clientWidth || 800, small = W < 560, n = rows.length;
+  const step = W / n, barW = step * 0.66, rx = Math.min(10, barW * 0.14);
+  const vSize = Math.max(14, Math.min(40, step * 0.36));
+  const nSize = Math.max(9, Math.min(15, step * 0.17));
+  const hMax = small ? 170 : 290, top = vSize + 14, nameH = small ? nSize * 7 + 10 : nSize * 2.6 + 12;
+  const baseY = top + hMax, H = Math.round(baseY + nameH);
+  const maxLoss = d3.max(rows, (r) => -r.chg_kg);
+  const lvl = GP.lossLevel;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', 'Columns for ten countries, ranked. Column height shows how much less food a fixed budget buys in 2026 than at the baseline. Türkiye is tallest, Switzerland shortest.');
+  svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', baseY + 0.5).attr('y2', baseY + 0.5).style('stroke', 'var(--color-border-line)');
+  const t = GP.tip(el);
+  const data = rows.map((r, i) => ({ r, x: step * i + (step - barW) / 2, cx: step * (i + 0.5), h: Math.max(4, (-r.chg_kg / maxLoss) * hMax), L: lvl(-r.chg_kg) }));
+  const g = svg.selectAll('g.col').data(data).join('g').attr('class', 'col').style('cursor', 'pointer').attr('tabindex', 0)
+    .attr('aria-label', (o) => `${o.r.country}: ${o.r.chg_kg}% food by weight`);
+  const bars = g.append('rect').attr('x', (o) => o.x).attr('width', barW).attr('rx', rx)
+    .attr('fill', (o) => o.L.fill)
+    .style('stroke', (o) => o.r.country === GP.state.country ? 'var(--color-fg)' : 'none').attr('stroke-width', 3);
+  const vals = g.append('text').attr('text-anchor', 'middle').attr('x', (o) => o.cx)
+    .style('font-family', '"GP Display", var(--font-sans)').style('font-weight', 700).style('font-size', vSize + 'px')
+    .style('fill', (o) => o.L.text)
+    .attr('data-source', 'totals').attr('data-field', 'chg_kg').attr('data-where', (o) => 'country=' + GP.enc(o.r.country))
+    .text((o) => GP.num(o.r.chg_kg) + '%');
+  g.each(function (o) {
+    const name = d3.select(this).append('text').attr('text-anchor', 'middle').attr('x', o.cx).attr('y', baseY + nSize + 8)
+      .style('font-family', '"GP Display", var(--font-sans)').style('font-weight', 700).style('font-size', nSize + 'px')
+      .style('letter-spacing', '0')
+      .style('fill', o.r.country === GP.state.country ? 'var(--color-fg)' : 'var(--color-fg-muted)');
+    if (small) name.attr('text-anchor', 'end').attr('y', null).attr('transform', `translate(${o.cx + nSize / 3},${baseY + 6}) rotate(-90)`).attr('x', 0).text(o.r.country);
+    else o.r.country.split(' ').forEach((w, i) => name.append('tspan').attr('x', o.cx).attr('dy', i ? '1.1em' : 0).text(w));
+  });
+  const place = (k) => {
+    bars.attr('y', (o, i) => baseY - o.h * (Array.isArray(k) ? k[i] : k)).attr('height', (o, i) => o.h * (Array.isArray(k) ? k[i] : k));
+    vals.attr('y', (o, i) => baseY - o.h * (Array.isArray(k) ? k[i] : k) - 8).attr('opacity', (o, i) => Array.isArray(k) ? k[i] : k);
+  };
+  g.on('mouseenter', function () { g.attr('opacity', 0.45); d3.select(this).attr('opacity', 1); })
+    .on('mousemove', function (evt, o) {
+      t.show(evt, o.r.country, [[`${o.r.budget} bought ${GP.num(o.r.kg_base)} kg in ${o.r.base_year}`, 1], [o.r.kg_2025 == null ? `${GP.num(o.r.kg_2026)} kg in 2026` : `${GP.num(o.r.kg_2025)} kg in 2025, ${GP.num(o.r.kg_2026)} kg in 2026`, 1], [`${GP.num(o.r.chg_kg)}% by weight`, 1], [o.r.note]]);
+    })
+    .on('mouseleave', () => { g.attr('opacity', 1); t.hide(); })
+    .on('click', (evt, o) => GP.select(o.r.country))
+    .on('keydown', (evt, o) => { if (evt.key === 'Enter' || evt.key === ' ') { evt.preventDefault(); GP.select(o.r.country); } });
+  // key, styled like the GP recognition scale
+  const key = document.createElement('div'); key.className = 'gp-key';
+  const kt = document.createElement('div'); kt.className = 'gp-key-t'; kt.textContent = 'How much less food';
+  const kl = document.createElement('div'); kl.className = 'gp-key-l';
+  GP.lossLevels.forEach((L) => {
+    const it = document.createElement('div'); it.className = 'gp-key-i';
+    const sw = document.createElement('i'); sw.style.background = L.fill;
+    const tx = document.createElement('span'); tx.textContent = L.label;
+    it.append(sw, tx); kl.appendChild(it);
+  });
+  key.append(kt, kl); el.appendChild(key);
+  // float the key top-right when the short columns leave room, otherwise sit it below
+  if (!small) {
+    key.classList.add('float');
+    const kw = key.offsetWidth, kh = key.offsetHeight;
+    const under = data.filter((o) => o.x + barW > W - kw - 8);
+    const clear = under.every((o) => baseY - o.h - vSize - 16 > kh + 8);
+    if (!clear) key.classList.remove('float');
+  }
+  if (GP.firstPlay('hexmap')) {
+    place(0);
+    GP.onView(el, () => {
+      const dur = 900, stag = 90;
+      const timer = d3.timer((ms) => {
+        place(data.map((o, i) => d3.easeCubicOut(Math.max(0, Math.min(1, (ms - i * stag) / dur)))));
+        if (ms > dur + stag * data.length) { timer.stop(); place(1); }
+      });
+    });
+  } else place(1);
+});
+
+</script>
+
+<script>
+/* Basket: what the fixed budget buys, food by food */
+dash.draw('basketbars', (el) => {
+  const d = dash.data('basket'), t = dash.data('totals'), c = dash.data('basketchg');
+  if (d.status !== 'ok' || t.status !== 'ok' || !d.data.length) { GP.msg(el, d.status !== 'ok' ? d : t); el._c = null; return; }
+  const country = GP.state.country, yr = GP.state.year;
+  const key = yr === 'base' ? 'qty_base' : 'qty_' + yr;
+  const tkey = yr === 'base' ? 'kg_base' : 'kg_' + yr;
+  const tot = t.data.find((r) => r.country === country);
+  if (!tot) { GP.msg(el, { status: 'empty' }); el._c = null; return; }
+  const items = d.data.filter((r) => r.country === country).sort((a, b) => a.chg - b.chg);
+  const rows = [{ id: 'total-' + country, label: 'All food by weight', unit: 'kg', base: tot.kg_base, now: tot[tkey], src: 'totals', bf: 'kg_base', nf: tkey, where: 'country=' + GP.enc(country), total: true, max: Math.max(tot.kg_2025, tot.kg_2026) }]
+    .concat(items.map((r) => ({ id: r.id, label: r.food, unit: r.unit, base: r.qty_base, now: r[key], src: 'basket', bf: 'qty_base', nf: key, where: 'id=' + GP.enc(r.id), max: Math.max(r.qty_2025, r.qty_2026) })));
+  const maxR = Math.max(1, d3.max(rows, (r) => (r.max || 0) / r.base));
+  const unit = (u) => u === 'litre' ? ' L' : u === 'kg' ? ' kg' : u === 'pack' ? ' packs' : u === 'tin' ? ' tins' : '';
+  const fresh = el._c !== country;
+  if (fresh) {
+    el._c = country;
+    el._refs = new Map();
+    el.replaceChildren(...rows.map((r) => {
+      const row = document.createElement('div'); row.className = 'gp-bk-row' + (r.total ? ' total' : '');
+      const n = document.createElement('span'); n.textContent = r.label + (r.unit === 'each' ? ' (items)' : r.unit === 'litre' ? ' (litres)' : '');
+      const tr = document.createElement('div'); tr.className = 'gp-bk-track';
+      const lost = document.createElement('div'); lost.className = 'gp-bk-lost'; lost.style.width = (100 / maxR) + '%';
+      const fill = document.createElement('div'); fill.className = 'gp-bk-fill';
+      tr.append(lost, fill);
+      const q = document.createElement('span'); q.className = 'gp-bk-q';
+      const ch = document.createElement('span'); ch.className = 'gp-num';
+      row.append(n, tr, q, ch);
+      el._refs.set(r.id, { fill, q, ch });
+      return row;
+    }));
+  }
+  const cmap = new Map((c.status === 'ok' && c.data ? c.data : []).map((x) => [x.id, x]));
+  const set = () => rows.forEach((r, i) => {
+    const ref = el._refs.get(r.id); if (!ref) return;
+    ref.fill.style.transition = GP.motion ? `width .9s cubic-bezier(.2,.8,.2,1) ${fresh ? i * 50 : 0}ms, background .3s` : 'none';
+    const missing = r.now == null;
+    ref.fill.style.width = missing ? '0%' : (r.now / r.base * 100 / maxR) + '%';
+    ref.fill.style.background = r.now > r.base ? 'var(--gp-green-dark)' : 'var(--gp-green)';
+    const b = GP.mark(document.createElement('span'), r.src, r.bf, r.where, GP.num(r.base));
+    if (missing) ref.q.replaceChildren(document.createTextNode('Not yet published, base '), b, document.createTextNode(unit(r.unit)));
+    else ref.q.replaceChildren(GP.mark(document.createElement('span'), r.src, r.nf, r.where, GP.num(r.now)), document.createTextNode(' of '), b, document.createTextNode(unit(r.unit)));
+    if (missing) { ref.ch.textContent = '—'; ref.ch.removeAttribute('data-source'); ref.ch.style.color = 'var(--color-fg-muted)'; }
+    else if (yr === 'base') { ref.ch.textContent = '0%'; ref.ch.removeAttribute('data-source'); ref.ch.style.color = 'var(--color-fg-muted)'; }
+    else {
+      const v = cmap.get(r.id);
+      if (v && v['chg_' + yr] != null) GP.mark(ref.ch, 'basketchg', 'chg_' + yr, 'id=' + GP.enc(r.id), GP.pct(v['chg_' + yr]));
+      else ref.ch.textContent = '—';
+      ref.ch.style.color = v && v['chg_' + yr] >= 0 ? 'var(--color-ok)' : 'var(--color-bad)';
+    }
+  });
+  if (fresh && GP.firstPlay('basketbars')) GP.onView(el, () => requestAnimationFrame(() => requestAnimationFrame(set)));
+  else if (fresh) requestAnimationFrame(() => requestAnimationFrame(set));
+  else set();
+});
+
+/* Line chart: price index over time for each food */
+dash.draw('priceline', (el) => {
+  const pi = dash.data('priceindex'), pr = dash.data('prices');
+  if (pi.status !== 'ok' || pr.status !== 'ok' || !pi.data || !pi.data.length) { GP.msg(el, pi.status !== 'ok' ? pi : pr); return; }
+  el.replaceChildren();
+  const country = GP.state.country;
+  const rows = pi.data.filter((r) => r.country === country);
+  if (!rows.length) return;
+  const pmap = new Map(pr.data.map((p) => [p.id, p]));
+  const by = (r) => +((pmap.get(r.id) || {}).base_year || 2021);
+  const baseYear = d3.min(rows, by);
+  const pts = (r) => [[by(r), r.idx_base], [2025, r.idx_2025], [2026, r.idx_2026]].filter((p) => p[1] != null);
+  const W = el.clientWidth || 700, small = W < 520;
+  const H = Math.max(small ? 380 : 460, rows.length * (small ? 26 : 32) + 90);
+  const svg = d3.select(el).append('svg').attr('class', 'gp-line').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', `${country}: price of each food over time, indexed to 100 at the baseline`);
+  const fs = small ? 10 : 12;
+  const labelText = (r) => r.food + '  ' + GP.pct((pmap.get(r.id) || {}).chg_5y);
+  const probe = svg.append('text').style('font-size', fs + 'px').style('font-weight', 600);
+  let mr = 0; rows.forEach((r) => { probe.text(labelText(r)); mr = Math.max(mr, probe.node().getComputedTextLength()); });
+  probe.remove();
+  mr = Math.min(Math.ceil(mr) + 18, W * 0.45);
+  const ml = 46, top = 14, bottom = 30;
+  const x = d3.scaleLinear().domain([baseYear, 2026]).range([ml, W - mr]);
+  const allv = rows.flatMap((r) => pts(r).map((p) => p[1])); const lo = Math.min(100, d3.min(allv)), hi = Math.max(100, d3.max(allv));
+  const y = d3.scaleLinear().domain([Math.min(90, lo - 5), hi * 1.04]).nice().range([H - bottom, top]);
+  const yAx = svg.append('g').attr('class', 'gp-axis').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - mr - ml)).tickFormat(d3.format(',')));
+  yAx.select('.domain').remove();
+  yAx.selectAll('line').style('stroke', 'var(--cds-chart-grid)');
+  const xAx = svg.append('g').attr('class', 'gp-axis').attr('transform', `translate(0,${H - bottom + 4})`).call(d3.axisBottom(x).tickValues([...new Set([...rows.map(by), 2025, 2026])].sort()).tickFormat(d3.format('d')).tickSize(0));
+  xAx.select('.domain').remove();
+  svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(100)).attr('y2', y(100)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+  svg.append('text').attr('x', ml + 4).attr('y', y(100) - 5).style('fill', 'var(--cds-text-secondary)').style('font-size', '11px').text('Baseline price = 100');
+  const line = d3.line().x((p) => x(p[0])).y((p) => y(p[1]));
+  const col = (i) => GP.pal[i % GP.pal.length];
+  const tp = GP.tip(el);
+  // end labels, pushed apart so they never overlap
+  const labs = rows.map((r, i) => ({ r, i, y: y(r.idx_2026) })).sort((a, b) => a.y - b.y);
+  const gap = fs + 3;
+  labs.forEach((l, k) => { if (k && l.y - labs[k - 1].y < gap) l.y = labs[k - 1].y + gap; });
+  const over = labs.length ? labs[labs.length - 1].y - (H - bottom) : 0;
+  if (over > 0) labs.forEach((l) => { l.y -= over; });
+  labs.forEach((l, k) => { if (k && l.y - labs[k - 1].y < gap) l.y = labs[k - 1].y + gap; });
+  const ly = new Map(labs.map((l) => [l.r.id, l.y]));
+  const g = svg.selectAll('g.food').data(rows).join('g').attr('class', 'food');
+  const paths = g.append('path').attr('class', 'l').attr('d', (r) => line(pts(r))).style('stroke', (r, i) => col(i));
+  g.selectAll('circle').data((r) => pts(r).map((p) => ({ p, r }))).join('circle').attr('cx', (o) => x(o.p[0])).attr('cy', (o) => y(o.p[1])).attr('r', 3.2)
+    .style('fill', (o) => col(rows.indexOf(o.r))).style('stroke', 'var(--color-bg)').attr('stroke-width', 1);
+  g.append('line').attr('x1', (r) => x(2026) + 4).attr('x2', (r) => x(2026) + 12).attr('y1', (r) => y(r.idx_2026)).attr('y2', (r) => ly.get(r.id))
+    .style('stroke', (r, i) => col(i)).attr('stroke-width', 1).attr('opacity', 0.6);
+  const lab = g.append('text').attr('class', 'lab').attr('x', x(2026) + 15).attr('y', (r) => ly.get(r.id) + fs / 3).style('font-size', fs + 'px').style('fill', 'var(--color-fg)');
+  lab.append('tspan').text((r) => r.food + '  ');
+  lab.append('tspan').style('font-weight', 600).style('fill', (r, i) => col(i))
+    .attr('data-source', 'prices').attr('data-field', 'chg_5y').attr('data-where', (r) => 'id=' + GP.enc(r.id))
+    .text((r) => GP.pct((pmap.get(r.id) || {}).chg_5y));
+  g.append('path').attr('d', (r) => line(pts(r))).style('stroke', 'transparent').attr('stroke-width', 14).attr('fill', 'none').style('cursor', 'pointer');
+  g.on('mouseenter', function () { svg.classed('dim', true); d3.select(this).selectAll('path.l, circle, text.lab').classed('on', true); })
+    .on('mousemove', (e, r) => {
+      const p = pmap.get(r.id) || {};
+      tp.show(e, r.food, [[`${GP.money(p.price_base, p.currency)} in ${p.base_year}`, 1], [`${GP.money(p.price_2025, p.currency)} in 2025`, 1], [`${GP.money(p.price_2026, p.currency)} in 2026`, 1], [`Price per ${p.unit}`]]);
+    })
+    .on('mouseleave', function () { svg.classed('dim', false); d3.select(this).selectAll('.on').classed('on', false); tp.hide(); });
+  if (GP.motion) {
+    const run = () => {
+      paths.each(function () { const L = this.getTotalLength(); d3.select(this).attr('stroke-dasharray', L).attr('stroke-dashoffset', L); })
+        .transition().duration(1100).delay((r, i) => i * 60).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', function () { d3.select(this).attr('stroke-dasharray', null); });
+      g.selectAll('circle, text.lab').style('opacity', 0).transition().duration(500).delay(900).style('opacity', null);
+    };
+    if (GP.firstPlay('priceline')) GP.onView(el, run); else if (el._last !== country) run();
+  }
+  el._last = country;
+});
+</script>
+
+<script>
+/* Price change bars for the selected country */
+dash.draw('pricebars', (el) => {
+  const d = dash.data('prices');
+  if (d.status !== 'ok' || !d.data.length) { GP.msg(el, d); return; }
+  const f = GP.state.mode === '5y' ? 'chg_5y' : 'chg_1y';
+  const rows = d.data.filter((r) => r.country === GP.state.country && r[f] != null).sort((a, b) => b[f] - a[f]);
+  const lo = Math.min(0, d3.min(rows, (r) => r[f])), hi = Math.max(0, d3.max(rows, (r) => r[f]));
+  const span = (hi - lo) || 1, zero = (-lo / span) * 100;
+  if (!el._tip || !el.contains(el._tipEl)) { el.replaceChildren(); el._tip = GP.tip(el); el._tipEl = el.lastChild; }
+  [...el.querySelectorAll('.gp-bar-row')].forEach((n) => n.remove());
+  const label = GP.state.mode === '5y' ? 'baseline' : '2025';
+  rows.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'gp-bar-row';
+    const n = document.createElement('span'); n.textContent = r.food + (r.unit === 'each' ? ' (each)' : r.unit === 'pack' ? ' (pack)' : r.unit === 'litre' ? ' (litre)' : '');
+    const tr = document.createElement('div'); tr.className = 'gp-track';
+    const z = document.createElement('div'); z.className = 'gp-zero'; z.style.left = zero + '%';
+    const fl = document.createElement('div'); fl.className = 'gp-fill'; fl.style.background = GP.change(r[f]);
+    const w = Math.abs(r[f]) / span * 100;
+    fl.style.left = (r[f] >= 0 ? zero : zero - w) + '%';
+    fl.dataset.w = w + '%';
+    tr.append(fl, z);
+    const v = GP.mark(document.createElement('span'), 'prices', f, 'id=' + GP.enc(r.id), GP.pct(r[f])); v.className = 'gp-num';
+    v.style.color = r[f] > 0 ? 'var(--color-bad)' : 'var(--color-ok)';
+    row.append(n, tr, v);
+    row.addEventListener('mousemove', (e) => el._tip.show(e, r.food, [[`${GP.money(r.price_base, r.currency)} in ${r.base_year}`, 1], [`${GP.money(r.price_2025, r.currency)} in 2025`, 1], [`${GP.money(r.price_2026, r.currency)} in 2026`, 1], [r.price_base == null && r.price_2026 == null ? 'Prices not yet published' : `Price per ${r.unit}`]]));
+    row.addEventListener('mouseleave', () => el._tip.hide());
+    el.insertBefore(row, el._tipEl);
+  });
+  const fills = el.querySelectorAll('.gp-fill');
+  const go = () => fills.forEach((x, i) => { x.style.transition = GP.motion ? `width .8s cubic-bezier(.2,.8,.2,1) ${i * 45}ms` : 'none'; x.style.width = x.dataset.w; });
+  if (GP.motion) { if (GP.firstPlay('pricebars')) GP.onView(el, () => requestAnimationFrame(() => requestAnimationFrame(go))); else requestAnimationFrame(() => requestAnimationFrame(go)); }
+  else fills.forEach((x) => { x.style.width = x.dataset.w; });
+});
+</script>
+
+<script>
+/* Beeswarm of every food's five-year change */
+dash.draw('swarm', (el) => {
+  const d = dash.data('prices'), t = dash.data('totals');
+  if (d.status !== 'ok' || t.status !== 'ok' || !d.data.length) { GP.msg(el, d.status !== 'ok' ? d : t); return; }
+  el.replaceChildren();
+  const order = t.data.slice().sort((a, b) => a.chg_kg - b.chg_kg).map((r) => r.country);
+  const W = el.clientWidth || 700, small = W < 520;
+  const laneH = small ? 40 : 46, top = 10, bottom = 30;
+  const H = top + order.length * laneH + bottom;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', 'Dot chart of 86 foods by price change from baseline to 2026, grouped by country. Foods in Türkiye sit far to the right at 500 to 1,300 percent.');
+  const labels = svg.append('g');
+  labels.selectAll('text').data(order).join('text').attr('x', 0).attr('y', (c, i) => top + i * laneH + laneH / 2 + 4)
+    .style('fill', 'var(--cds-text-secondary)').style('font-size', small ? '10px' : '12px')
+    .style('font-weight', (c) => c === GP.state.country ? 700 : 400).text((c) => c);
+  let ml = 0; labels.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); });
+  ml = Math.ceil(ml) + 12;
+  const x = d3.scaleSymlog().constant(10).domain([-20, 1400]).range([ml + 8, W - 12]);
+  svg.insert('g', ':first-child').selectAll('rect').data(order).join('rect').attr('x', ml).attr('width', W - ml).attr('y', (c, i) => top + i * laneH).attr('height', laneH - 2)
+    .attr('rx', 6).style('fill', (c) => c === GP.state.country ? 'color-mix(in srgb, #66cc00 14%, transparent)' : 'transparent');
+  const ticks = small ? [-20, 0, 50, 200, 1000] : [-20, 0, 25, 50, 100, 250, 500, 1000];
+  const ax = svg.append('g').attr('class', 'gp-axis').attr('transform', `translate(0,${H - bottom + 4})`)
+    .call(d3.axisBottom(x).tickValues(ticks).tickFormat((v) => (v > 0 ? '+' : '') + d3.format(',')(v) + '%').tickSize(4));
+  ax.select('.domain').remove();
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+  const r = small ? 4.5 : 6;
+  const nodes = d.data.map((p) => ({ p, tx: x(p.chg_5y), ty: top + order.indexOf(p.country) * laneH + laneH / 2 }));
+  nodes.forEach((n) => { n.x = n.tx; n.y = n.ty; });
+  const sim = d3.forceSimulation(nodes).force('x', d3.forceX((n) => n.tx).strength(1)).force('y', d3.forceY((n) => n.ty).strength(0.25))
+    .force('c', d3.forceCollide(r + 0.8)).stop();
+  for (let i = 0; i < 160; i++) sim.tick();
+  nodes.forEach((n) => { n.y = Math.max(n.ty - laneH / 2 + r, Math.min(n.ty + laneH / 2 - r - 2, n.y)); });
+  const tp = GP.tip(el);
+  const dots = svg.append('g').selectAll('circle').data(nodes).join('circle')
+    .attr('r', r).style('fill', (n) => GP.change(n.p.chg_5y)).style('stroke', 'var(--color-bg)').attr('stroke-width', 1).style('cursor', 'pointer')
+    .attr('opacity', (n) => n.p.country === GP.state.country ? 1 : 0.85)
+    .on('mousemove', (e, n) => tp.show(e, `${n.p.food}, ${n.p.country}`, [[`${GP.pct(n.p.chg_5y)} since ${n.p.base_year}`, 1], [`${GP.money(n.p.price_base, n.p.currency)} → ${GP.money(n.p.price_2026, n.p.currency)} per ${n.p.unit}`, 1]]))
+    .on('mouseleave', () => tp.hide()).on('click', (e, n) => GP.select(n.p.country));
+  if (GP.firstPlay('swarm')) {
+    dots.attr('cx', x(0)).attr('cy', (n) => n.ty).attr('r', 0);
+    GP.onView(el, () => dots.transition().duration(1100).delay((n, i) => i * 14).ease(d3.easeCubicOut).attr('cx', (n) => n.x).attr('cy', (n) => n.y).attr('r', r));
+  } else dots.attr('cx', (n) => n.x).attr('cy', (n) => n.y);
+});
+</script>
+
+<script>
+/* Festive dish cards */
+dash.draw('festive', (el) => {
+  const d = dash.data('festive');
+  if (d.status !== 'ok' || !d.data.length) { GP.msg(el, d); return; }
+  const animate = GP.firstPlay('festive');
+  el.replaceChildren(...d.data.map((r) => {
+    const c = document.createElement('article'); c.className = 'gp-fc'; c.id = 'dish-' + r.id;
+    const ct = document.createElement('span'); ct.className = 'ct'; ct.textContent = r.country;
+    const h = document.createElement('h3'); h.textContent = r.dish;
+    const p = document.createElement('p'); p.textContent = r.desc;
+    const b = GP.mark(document.createElement('span'), 'festive', 'chg', 'id=' + GP.enc(r.id), GP.pct(r.chg)); b.className = 'gp-badge';
+    b.style.background = r.chg > 0 ? 'color-mix(in srgb, var(--color-bad) 16%, transparent)' : 'color-mix(in srgb, var(--color-ok) 18%, transparent)';
+    b.style.color = r.chg > 0 ? 'var(--color-bad)' : 'var(--color-ok)';
+    const max = Math.max(r.cost_base, r.cost_2026);
+    const bar = (lab, field, col) => {
+      const row = document.createElement('div'); row.className = 'gp-fb';
+      const l = document.createElement('span'); l.textContent = lab;
+      const tr = document.createElement('div'); tr.className = 'gp-track';
+      const f = document.createElement('div'); f.className = 'gp-fill'; f.style.left = '0'; f.style.background = col; f.dataset.w = (r[field] / max * 100) + '%';
+      tr.appendChild(f);
+      const v = GP.mark(document.createElement('span'), 'festive', field, 'id=' + GP.enc(r.id), GP.money(r[field], r.currency)); v.className = 'v';
+      row.append(l, tr, v); return row;
+    };
+    c.append(ct, h, p, b);
+    if (r.cost_base != null && r.cost_2026 != null) c.append(bar('Before', 'cost_base', 'var(--cds-chart-muted)'), bar('2026', 'cost_2026', GP.change(r.chg)));
+    return c;
+  }));
+  const fills = el.querySelectorAll('.gp-fill');
+  const go = () => fills.forEach((f, i) => { f.style.transition = GP.motion ? `width 1s cubic-bezier(.2,.8,.2,1) ${Math.floor(i / 2) * 90 + (i % 2) * 250}ms` : 'none'; f.style.width = f.dataset.w; });
+  if (animate) GP.onView(el, () => requestAnimationFrame(go)); else fills.forEach((f) => { f.style.width = f.dataset.w; });
+});
+</script>
+
+<script>
+dash._runAll();
+(function () { let w = window.innerWidth, t; window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - w) < 20) return; w = window.innerWidth; clearTimeout(t); t = setTimeout(dash._runAll, 200); }); })();
+</script>
+</body>
+</html>

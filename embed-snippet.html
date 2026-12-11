@@ -1,0 +1,17 @@
+<!-- Greenpeace food prices dashboard: paste into a Custom HTML block. Replace DASHBOARD_URL with where the dashboard is hosted (keep ?embed=1). -->
+<iframe id="gp-food-prices" src="DASHBOARD_URL/?embed=1" title="Interactive dashboard: food prices in ten countries, 2021 to 2026" style="display:block;width:100%;height:3200px;border:0" loading="lazy"></iframe>
+<script>
+(function () {
+  var f = document.getElementById('gp-food-prices');
+  var origin = new URL(f.src, location.href).origin;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== origin || !e.data || typeof e.data !== 'object') return;
+    if (e.data.type === 'gp-food-height' && e.data.height > 0) f.style.height = Math.ceil(e.data.height) + 'px';
+    if (e.data.type === 'gp-food-scroll') {
+      var header = document.querySelector('.top-navigation, #header, header');
+      var offset = (header ? header.getBoundingClientRect().height : 0) + 16;
+      window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY + e.data.top - offset, behavior: 'smooth' });
+    }
+  });
+})();
+</script>
