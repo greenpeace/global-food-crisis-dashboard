@@ -269,6 +269,17 @@ window.GP = (function () {
   const loss = d3.scaleLinear().domain([0, 15, 30, 45]).range(['#ffe100', '#fcb600', '#d43b57', '#9a2d4c']).clamp(true);
   const change = (v) => v <= 0 ? '#198700' : d3.scaleLinear().domain([0, 40, 150]).range(['#fcb600', '#d43b57', '#9a2d4c']).clamp(true)(v);
   const unitLabel = (u) => u === 'litre' ? 'L' : u === 'kg' ? 'kg' : u === 'pack' ? 'packs' : '';
+  function priceTip(p) {
+    const has = (v) => v != null;
+    const out = [];
+    if (has(p.chg_5y)) out.push([`${pct(p.chg_5y)} since ${p.base_year}`, 1]);
+    if (has(p.chg_1y)) out.push([`${pct(p.chg_1y)} since 2025`, 1]);
+    if (has(p.price_base) || has(p.price_2025) || has(p.price_2026)) {
+      [[p.price_base, p.base_year], [p.price_2025, '2025'], [p.price_2026, '2026']].forEach(([v, y]) => { if (has(v)) out.push([`${money(v, p.currency)} in ${y}`]); });
+      out.push([`Price per ${p.unit}`]);
+    } else out.push(['The report gives the percentage change only, not prices']);
+    return out;
+  }
   function firstPlay(name) { if (!motion || played.has(name)) return false; played.add(name); return true; }
   function onView(el, fn) {
     if (!motion || !('IntersectionObserver' in window)) { fn(); return; }
@@ -306,7 +317,7 @@ window.GP = (function () {
     document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.year === state.year)));
     document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
   }
-  return { embed, go, lossLevels, lossLevel, state, motion, enc, num, pct, money, pal, fmt, loss, change, unitLabel, firstPlay, onView, tip, msg, mark, select, sync, CUR };
+  return { priceTip, embed, go, lossLevels, lossLevel, state, motion, enc, num, pct, money, pal, fmt, loss, change, unitLabel, firstPlay, onView, tip, msg, mark, select, sync, CUR };
 })();
 
 document.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => GP.select(b.dataset.country, 'chip')));
@@ -569,7 +580,7 @@ dash.draw('priceline', (el) => {
   g.on('mouseenter', function () { svg.classed('dim', true); d3.select(this).selectAll('path.l, circle, text.lab').classed('on', true); })
     .on('mousemove', (e, r) => {
       const p = pmap.get(r.id) || {};
-      tp.show(e, r.food, [[`${GP.money(p.price_base, p.currency)} in ${p.base_year}`, 1], [`${GP.money(p.price_2025, p.currency)} in 2025`, 1], [`${GP.money(p.price_2026, p.currency)} in 2026`, 1], [`Price per ${p.unit}`]]);
+      tp.show(e, r.food, GP.priceTip(p));
     })
     .on('mouseleave', function () { svg.classed('dim', false); d3.select(this).selectAll('.on').classed('on', false); tp.hide(); });
   if (GP.motion) {
@@ -609,7 +620,7 @@ dash.draw('pricebars', (el) => {
     const v = GP.mark(document.createElement('span'), 'prices', f, 'id=' + GP.enc(r.id), GP.pct(r[f])); v.className = 'gp-num';
     v.style.color = r[f] > 0 ? 'var(--color-bad)' : 'var(--color-ok)';
     row.append(n, tr, v);
-    row.addEventListener('mousemove', (e) => el._tip.show(e, r.food, [[`${GP.money(r.price_base, r.currency)} in ${r.base_year}`, 1], [`${GP.money(r.price_2025, r.currency)} in 2025`, 1], [`${GP.money(r.price_2026, r.currency)} in 2026`, 1], [r.price_base == null && r.price_2026 == null ? 'Prices not yet published' : `Price per ${r.unit}`]]));
+    row.addEventListener('mousemove', (e) => el._tip.show(e, r.food, GP.priceTip(r)));
     row.addEventListener('mouseleave', () => el._tip.hide());
     el.insertBefore(row, el._tipEl);
   });
@@ -657,7 +668,7 @@ dash.draw('swarm', (el) => {
   const dots = svg.append('g').selectAll('circle').data(nodes).join('circle')
     .attr('r', r).style('fill', (n) => GP.change(n.p.chg_5y)).style('stroke', 'var(--color-bg)').attr('stroke-width', 1).style('cursor', 'pointer')
     .attr('opacity', (n) => n.p.country === GP.state.country ? 1 : 0.85)
-    .on('mousemove', (e, n) => tp.show(e, `${n.p.food}, ${n.p.country}`, [[`${GP.pct(n.p.chg_5y)} since ${n.p.base_year}`, 1], [`${GP.money(n.p.price_base, n.p.currency)} → ${GP.money(n.p.price_2026, n.p.currency)} per ${n.p.unit}`, 1]]))
+    .on('mousemove', (e, n) => tp.show(e, `${n.p.food}, ${n.p.country}`, GP.priceTip(n.p)))
     .on('mouseleave', () => tp.hide()).on('click', (e, n) => GP.select(n.p.country));
   if (GP.firstPlay('swarm')) {
     dots.attr('cx', x(0)).attr('cy', (n) => n.ty).attr('r', 0);
